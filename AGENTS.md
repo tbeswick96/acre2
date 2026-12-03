@@ -1,4 +1,4 @@
-# CLAUDE.md — ACRE2 (UKSF fork)
+# AGENTS.md — ACRE2 (UKSF fork)
 
 Advanced Combat Radio Environment 2 — Arma 3 realistic radio/voice comms via TeamSpeak. **UKSF-controlled fork** of IDI-Systems/ACRE2. Shipped as part of the UKSF modpack stack alongside the modpack, ace, and uksf_air. Prefix `acre`, mainprefix `idi`.
 
