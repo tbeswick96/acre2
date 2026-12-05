@@ -180,7 +180,7 @@ acre::Result CEngine::localStartSpeaking(const acre::Speaking speakingType, cons
             this->getSelf()->getId(),
             this->getSelf()->getCurrentLanguageId(),
             this->getSelf()->getNetId().c_str(),
-            this->getSelf()->getSpeakingType(),
+            static_cast<int32_t>(this->getSelf()->getSpeakingType()),
             this->getSelf()->getCurrentRadioId().c_str(),
             this->getSelf()->getSelectableCurveScale()
         )
@@ -191,7 +191,7 @@ acre::Result CEngine::localStartSpeaking(const acre::Speaking speakingType, cons
         "%d,%d,%d,%s,",
         this->getSelf()->getId(),
         this->getSelf()->getCurrentLanguageId(),
-        this->getSelf()->getSpeakingType(),
+        static_cast<int32_t>(this->getSelf()->getSpeakingType()),
         this->getSelf()->getCurrentRadioId().c_str()
         )
     );
@@ -215,7 +215,7 @@ acre::Result CEngine::localStopSpeaking( void ) {
     CEngine::getInstance()->getGameServer()->sendMessage( CTextMessage::formatNewMessage("localStopSpeaking",
         "%d,%d,%s,",
         this->getSelf()->getId(),
-        this->getSelf()->getSpeakingType(),
+        static_cast<int32_t>(this->getSelf()->getSpeakingType()),
         this->getSelf()->getCurrentRadioId().c_str()
         )
     );
@@ -243,7 +243,7 @@ acre::Result CEngine::remoteStartSpeaking(const acre::id_t remoteId, const int32
         remoteId,
         languageId,
         netId.c_str(),
-        speakingType,
+        static_cast<int32_t>(speakingType),
         radioId.c_str()
         )
     );
@@ -261,7 +261,7 @@ acre::Result CEngine::remoteStopSpeaking(const acre::id_t remoteId) {
             "%d,%s,%d,%s,",
             remotePlayer->getId(),
             remotePlayer->getNetId().c_str(),
-            remotePlayer->getSpeakingType(),
+            static_cast<int32_t>(remotePlayer->getSpeakingType()),
             remotePlayer->getCurrentRadioId().c_str()
             )
         );

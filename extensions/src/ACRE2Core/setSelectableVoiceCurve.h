@@ -21,7 +21,7 @@ RPC_FUNCTION(setSelectableVoiceCurve) {
                     CEngine::getInstance()->getSelf()->getId(),
                     CEngine::getInstance()->getSelf()->getCurrentLanguageId(),
                     CEngine::getInstance()->getSelf()->getNetId().c_str(),
-                    CEngine::getInstance()->getSelf()->getSpeakingType(),
+                    static_cast<int32_t>(CEngine::getInstance()->getSelf()->getSpeakingType()),
                     CEngine::getInstance()->getSelf()->getCurrentRadioId().c_str(),
                     CEngine::getInstance()->getSelf()->getSelectableCurveScale()
                 )
