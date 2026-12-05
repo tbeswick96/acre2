@@ -67,8 +67,8 @@ public:
     Log(const char *const logFile);
     ~Log(void);
 
-    size_t Write(const acre::LogLevel msgType, char *function, const uint32_t line, const char *format, ...);
-    size_t PopMessage(const acre::LogLevel msgType, const char *format, ...);
+    size_t Write(const acre::LogLevel msgType, char *function, const uint32_t line, const char *format, ...) ACRE_PRINTF_FORMAT(5, 6);
+    size_t PopMessage(const acre::LogLevel msgType, const char *format, ...) ACRE_PRINTF_FORMAT(3, 4);
 
     std::ofstream logOutput;
 

@@ -173,11 +173,11 @@ bool CSttPipe::ensureListening() {
 
     SECURITY_DESCRIPTOR sd;
     if (!InitializeSecurityDescriptor(&sd, SECURITY_DESCRIPTOR_REVISION)) {
-        LOG("STT InitializeSecurityDescriptor: %u", GetLastError());
+        LOG("STT InitializeSecurityDescriptor: %lu", GetLastError());
         return false;
     }
     if (!SetSecurityDescriptorDacl(&sd, TRUE, nullptr, FALSE)) {
-        LOG("STT SetSecurityDescriptorDacl: %u", GetLastError());
+        LOG("STT SetSecurityDescriptorDacl: %lu", GetLastError());
         return false;
     }
     SECURITY_ATTRIBUTES sa = { sizeof(SECURITY_ATTRIBUTES), &sd, TRUE };
@@ -193,7 +193,7 @@ bool CSttPipe::ensureListening() {
         &sa
     );
     if (handle == INVALID_HANDLE_VALUE) {
-        LOG("STT CreateNamedPipe failed: %u", GetLastError());
+        LOG("STT CreateNamedPipe failed: %lu", GetLastError());
         return false;
     }
     m_pipe = handle;

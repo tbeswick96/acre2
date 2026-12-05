@@ -11,7 +11,7 @@ volatile DWORD g_pingTime;
 
 RPC_FUNCTION(ping) {
     g_pingTime = clock() / CLOCKS_PER_SEC;
-    vServer->sendMessage(CTextMessage::formatNewMessage("pong", "%f,", g_pingTime));
+    vServer->sendMessage(CTextMessage::formatNewMessage("pong", "%lu,", g_pingTime));
     return acre::Result::ok;
 }
 public:

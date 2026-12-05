@@ -423,7 +423,7 @@ void __stdcall RVExtension(char *output, int outputSize, const char *function) {
                                     TerminateProcess(GetCurrentProcess(), 0);
                                     return;
                                 } else if (result == IDCONTINUE) {
-                                    sprintf(output, "[-4,true,%d]", last_error);
+                                    sprintf(output, "[-4,true,%lu]", last_error);
                                     return;
                                 }
                             } else { // Not error 32
@@ -432,7 +432,7 @@ void __stdcall RVExtension(char *output, int outputSize, const char *function) {
                                     TerminateProcess(GetCurrentProcess(), 0);
                                     return;
                                 } else {  // Result is yes continue
-                                    sprintf(output, "[-5,true,%d]", last_error);
+                                    sprintf(output, "[-5,true,%lu]", last_error);
                                     return;
                                 }
                             }
@@ -473,7 +473,7 @@ void __stdcall RVExtension(char *output, int outputSize, const char *function) {
                                         TerminateProcess(GetCurrentProcess(), 0);
                                         return;
                                     } else if (result == IDCONTINUE) {
-                                        sprintf(output, "[-4,true,%d]", last_error);
+                                        sprintf(output, "[-4,true,%lu]", last_error);
                                         return;
                                     }
                                 } else {
@@ -484,7 +484,7 @@ void __stdcall RVExtension(char *output, int outputSize, const char *function) {
                                         TerminateProcess(GetCurrentProcess(), 0);
                                         return;
                                     } else {  //result is yes continue
-                                        sprintf(output, "[-5,true,%d]", last_error);
+                                        sprintf(output, "[-5,true,%lu]", last_error);
                                         return;
                                     }
                                 }

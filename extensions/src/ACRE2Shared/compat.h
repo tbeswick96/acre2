@@ -10,6 +10,12 @@
 
 #pragma warning(disable : 4366)
 
+#if defined(__clang__)
+    #define ACRE_PRINTF_FORMAT(formatIndex, firstArgIndex) __attribute__((format(printf, formatIndex, firstArgIndex)))
+#else
+    #define ACRE_PRINTF_FORMAT(formatIndex, firstArgIndex)
+#endif
+
 #define _WINSOCKAPI_ 
 #define NOMINMAX
 #include <Windows.h>

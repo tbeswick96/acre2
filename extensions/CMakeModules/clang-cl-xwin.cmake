@@ -61,8 +61,8 @@ set(CMAKE_MT llvm-mt)
 set(CMAKE_ASM_MASM_COMPILER llvm-ml)
 
 set(_inc "/imsvc ${XWIN_ROOT}/crt/include /imsvc ${XWIN_ROOT}/sdk/include/ucrt /imsvc ${XWIN_ROOT}/sdk/include/um /imsvc ${XWIN_ROOT}/sdk/include/shared")
-set(CMAKE_C_FLAGS_INIT "${_inc} ${_arch_flag} -Wno-invalid-token-paste")
-set(CMAKE_CXX_FLAGS_INIT "${_inc} ${_arch_flag} /EHsc -Wno-invalid-token-paste")
+set(CMAKE_C_FLAGS_INIT "${_inc} ${_arch_flag} -Wno-invalid-token-paste -Werror=format -Werror=format-pedantic")
+set(CMAKE_CXX_FLAGS_INIT "${_inc} ${_arch_flag} /EHsc -Wno-invalid-token-paste -Werror=format -Werror=format-pedantic")
 set(CMAKE_ASM_MASM_FLAGS_INIT "${_ml_flag}")
 set(CMAKE_RC_FLAGS_INIT "-I ${XWIN_ROOT}/sdk/include/um -I ${XWIN_ROOT}/sdk/include/shared -I ${XWIN_ROOT}/sdk/include/ucrt -I ${XWIN_ROOT}/crt/include")
 

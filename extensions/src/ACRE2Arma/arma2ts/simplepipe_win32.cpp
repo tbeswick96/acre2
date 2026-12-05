@@ -158,7 +158,7 @@ bool PipeWin::Read(void* buf, size_t* sz) {
     if (!ret) {
         if (GetLastError() == ERROR_BROKEN_PIPE) {
             if (!DisconnectNamedPipe(pipe_)) {
-                printf("DisconnectNamedPipe() failed. hr=%08x", GetLastError());
+                printf("DisconnectNamedPipe() failed. hr=%08lx", GetLastError());
             }
             if (!::ConnectNamedPipe(pipe_, NULL)) {
             }

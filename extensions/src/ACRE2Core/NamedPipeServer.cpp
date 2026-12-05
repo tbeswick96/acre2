@@ -27,9 +27,9 @@ acre::Result CNamedPipeServer::initialize() {
     HANDLE writeHandle, readHandle;
 
     SECURITY_DESCRIPTOR sd;
-    if (!InitializeSecurityDescriptor(&sd, SECURITY_DESCRIPTOR_REVISION)) { LOG("InitializeSecurityDescriptor Error : %u", GetLastError()); }
-    if (!SetSecurityDescriptorDacl(&sd, TRUE, nullptr, FALSE)) { LOG("SetSecurityDescriptorDacl Error : %u", GetLastError()); }
-    if (!SetSecurityDescriptorControl(&sd, SE_DACL_PROTECTED, SE_DACL_PROTECTED)) { LOG("SetSecurityDescriptorControl Error : %u", GetLastError()); }
+    if (!InitializeSecurityDescriptor(&sd, SECURITY_DESCRIPTOR_REVISION)) { LOG("InitializeSecurityDescriptor Error : %lu", GetLastError()); }
+    if (!SetSecurityDescriptorDacl(&sd, TRUE, nullptr, FALSE)) { LOG("SetSecurityDescriptorDacl Error : %lu", GetLastError()); }
+    if (!SetSecurityDescriptorControl(&sd, SE_DACL_PROTECTED, SE_DACL_PROTECTED)) { LOG("SetSecurityDescriptorControl Error : %lu", GetLastError()); }
     SECURITY_ATTRIBUTES sa = { sizeof(SECURITY_ATTRIBUTES), &sd, true };
 
     // open our pipe handle, then kick up a thread to monitor it and add shit to our queue
@@ -97,7 +97,7 @@ acre::Result CNamedPipeServer::initialize() {
     this->setPipeHandleRead(readHandle);
     this->setPipeHandleWrite(writeHandle);
 
-    LOG("Game pipe opening successful. [%d & %d]", this->getPipeHandleRead(), this->getPipeHandleWrite());
+    LOG("Game pipe opening successful. [%p & %p]", this->getPipeHandleRead(), this->getPipeHandleWrite());
 
     this->m_sendThread = std::thread(&CNamedPipeServer::sendLoop, this);
     this->m_readThread = std::thread(&CNamedPipeServer::readLoop, this);
@@ -188,7 +188,7 @@ acre::Result CNamedPipeServer::sendLoop() {
                         this->unlock();
 
                         if (!ret) {
-                            LOG("WriteFile failed, [%d]", GetLastError());
+                            LOG("WriteFile failed, [%lu]", GetLastError());
                             if (GetLastError() == ERROR_BROKEN_PIPE) {
                                 this->setConnectedWrite(false);
                             }
@@ -214,7 +214,7 @@ acre::Result CNamedPipeServer::readLoop() {
 
     char *mBuffer = (char *)LocalAlloc(LMEM_FIXED, BUFSIZE);
     if (mBuffer == nullptr) {
-        LOG("LocalAlloc() failed: %d", GetLastError());
+        LOG("LocalAlloc() failed: %lu", GetLastError());
     }
     /*
     this->validTSServers.insert(std::string("enter a ts3 server id here")); 

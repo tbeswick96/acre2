@@ -45,7 +45,7 @@ size_t Log::Write(const acre::LogLevel msgType, char *function, const uint32_t l
     const std::chrono::duration<double> timeSinceEpoch = systemClock.time_since_epoch();
     std::chrono::seconds::rep milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(timeSinceEpoch).count() % 1000;
 
-    snprintf(buffer, sizeof(buffer) - 1, "[%d:%d:%d.%d] ", localTime->tm_hour, localTime->tm_min, localTime->tm_sec, milliseconds);
+    snprintf(buffer, sizeof(buffer) - 1, "[%d:%d:%d.%lld] ", localTime->tm_hour, localTime->tm_min, localTime->tm_sec, milliseconds);
 
 #ifdef _TRACE
     tbuffer[0] = 0x00;

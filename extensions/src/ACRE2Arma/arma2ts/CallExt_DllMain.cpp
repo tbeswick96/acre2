@@ -259,7 +259,7 @@ void __stdcall RVExtension(char *output, int outputSize, const char *function)
                                 NULL);    // don't set maximum time 
                         if ( ! ret) {
                             //printf("READ PIPE MODE ERROR: %d\n", GetLastError());
-                            sprintf(output, "Read SetNamedPipeHandleState WinErrCode: %d", GetLastError());
+                            sprintf(output, "Read SetNamedPipeHandleState WinErrCode: %lu", GetLastError());
                             return;
                         }
                         //printf("READ CONNECTED\n");
@@ -271,13 +271,13 @@ void __stdcall RVExtension(char *output, int outputSize, const char *function)
                                  tries++;
                         } else {
                             //printf("READ CONNECT ERROR: %d\n", GetLastError());
-                            sprintf(output, "Read CreateFileA WinErrCode: %d", GetLastError());
+                            sprintf(output, "Read CreateFileA WinErrCode: %lu", GetLastError());
                             return;
                         }
                     }
                 }
                 if (!readConnected) {
-                    sprintf(output, "Read Loop CreateFileA WinErrCode: %d", GetLastError());
+                    sprintf(output, "Read Loop CreateFileA WinErrCode: %lu", GetLastError());
                     return;
                 }
             }
@@ -306,7 +306,7 @@ void __stdcall RVExtension(char *output, int outputSize, const char *function)
                                 NULL);    // don't set maximum time 
                         if ( ! ret) {
                             //printf("WRITE PIPE MODE ERROR: %d\n", GetLastError());
-                            sprintf(output, "Write SetNamedPipeHandleState WinErrCode: %d", GetLastError());
+                            sprintf(output, "Write SetNamedPipeHandleState WinErrCode: %lu", GetLastError());
                             return;
                         }
                         writeConnected = TRUE;
@@ -317,13 +317,13 @@ void __stdcall RVExtension(char *output, int outputSize, const char *function)
                             //if (!WaitNamedPipeA(fromPipeName.c_str(), NMPWAIT_USE_DEFAULT_WAIT))
                                  tries++;
                         } else {
-                            sprintf(output, "Write CreateFileA WinErrCode: %d", GetLastError());
+                            sprintf(output, "Write CreateFileA WinErrCode: %lu", GetLastError());
                             return;
                         }
                     }
                 }
                 if (!writeConnected) {
-                    sprintf(output, "Write Loop CreateFileA WinErrCode: %d", GetLastError());
+                    sprintf(output, "Write Loop CreateFileA WinErrCode: %lu", GetLastError());
                     return;
                 }
             }

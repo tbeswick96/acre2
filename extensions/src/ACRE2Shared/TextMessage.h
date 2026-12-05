@@ -1,5 +1,6 @@
 #pragma once
 
+#include "compat.h"
 #include "Macros.h"
 #include "Types.h"
 #include "IMessage.h"
@@ -25,7 +26,7 @@ public:
     uint32_t getParameterCount(void) const final;
 
     static IMessage *createNewMessage(char *procedureName, ... );
-    static IMessage *formatNewMessage(const char *const procedureName, const char *const format, ...);
+    static IMessage *formatNewMessage(const char *const procedureName, const char *const format, ...) ACRE_PRINTF_FORMAT(2, 3);
 
     unsigned char *const getData() final { return ((unsigned char *const )this->m_DataPtr); }
     acre::Result setData(unsigned char *const data) {

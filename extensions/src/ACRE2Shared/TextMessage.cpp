@@ -29,7 +29,7 @@ acre::Result CTextMessage::parse(char *const value, const size_t len) {
         for (size_t x = 0; x < len; x++) {
             if (!__isascii(value[x]) && value[x] != 0x00) {
                 this->m_IsValid = false;
-                LOG("INVALID PACKET DETECTED l:%d", len);
+                LOG("INVALID PACKET DETECTED l:%zu", len);
                 return acre::Result::error;
             }
             if (value[x] == 0x00) {   // null terminate, bail
@@ -183,7 +183,7 @@ IMessage *CTextMessage::formatNewMessage(const char * const procedureName, const
     
     char *finalBuffer = (char *)LocalAlloc(LPTR, TEXTMESSAGE_BUFSIZE);
     if (buffer == nullptr) {
-        LOG("LocalAlloc() failed: %d", GetLastError());
+        LOG("LocalAlloc() failed: %lu", GetLastError());
         return nullptr;
     }
     
@@ -219,7 +219,7 @@ IMessage *CTextMessage::createNewMessage(char *procedureName, ... ) {
     
     char *buffer = (char *)LocalAlloc(LPTR, TEXTMESSAGE_BUFSIZE);
     if (buffer == nullptr) {
-        LOG("LocalAlloc() failed: %d", GetLastError());
+        LOG("LocalAlloc() failed: %lu", GetLastError());
         return nullptr;
     }
     
