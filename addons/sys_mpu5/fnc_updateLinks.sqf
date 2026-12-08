@@ -37,7 +37,7 @@ private _neighbours = [];
             _neighbours pushBack _x;
             if (_index < 0) then {
                 _list pushBack _id;
-                GVAR(linksAdded) = true;
+                [] call FUNC(refreshSpeaking);
             };
         } else {
             if (_index >= 0) then {_list deleteAt _index};

@@ -44,8 +44,7 @@ private _gateways = [];
         };
     };
 } forEach _nodes;
-if (GVAR(linksAdded) || {_gateways isNotEqualTo GVAR(gateways)}) then {
-    GVAR(linksAdded) = false;
+if (_gateways isNotEqualTo GVAR(gateways)) then {
     [] call FUNC(refreshSpeaking);
 };
 GVAR(gateways) = _gateways;

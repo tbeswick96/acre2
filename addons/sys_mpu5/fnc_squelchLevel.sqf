@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: UKSF
- * Returns the squelch level of the current channel of an ordinary radio, with the same rule that the radio's own receive handling uses. A radio type without squelch returns -999.
+ * Returns the squelch level of an ordinary radio: the radio's squelch for a PRC-77, else the squelch of its current channel, with the same rule that the radio's own receive handling uses. A radio type without squelch returns -999.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -19,6 +19,7 @@ params ["_radioId"];
 
 private _id = toLower _radioId;
 if (_id find "acre_prc343" == 0) exitWith {-100};
+if (_id find "acre_prc77" == 0) exitWith {-116 + ([_radioId, "getState", "squelch"] call EFUNC(sys_data,dataEvent))};
 
 private _base = switch (true) do {
     case (_id find "acre_prc152" == 0): {-116};

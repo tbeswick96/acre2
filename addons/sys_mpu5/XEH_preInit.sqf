@@ -18,7 +18,6 @@ GVAR(reachCache) = createHashMap;
 GVAR(gateways) = [];
 GVAR(gatewayHeard) = createHashMap;
 GVAR(gatewayTalkgroups) = createHashMap;
-GVAR(linksAdded) = false;
 GVAR(refreshQueued) = false;
 GVAR(bridgeData) = createHashMap;
 GVAR(txSlotActive) = 0;
