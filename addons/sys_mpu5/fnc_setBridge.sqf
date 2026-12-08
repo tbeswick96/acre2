@@ -22,7 +22,7 @@ private _channel = [_radioId, "getCurrentChannel"] call EFUNC(sys_data,dataEvent
 
 if (_legacyRadioId == "") exitWith {
     private _return = [_radioId, "getState", MPU5_BRIDGE_RETURN_STATE] call EFUNC(sys_data,dataEvent);
-    [_radioId, "setState", [MPU5_BRIDGE_STATE, []]] call EFUNC(sys_data,dataEvent);
+    [_radioId, "setStateCritical", [MPU5_BRIDGE_STATE, []]] call EFUNC(sys_data,dataEvent);
     if (_channel == MPU5_BRIDGE_CHANNEL) then {
         [_radioId, "setCurrentChannel", [0, _return] select !isNil "_return"] call EFUNC(sys_data,dataEvent);
     };
@@ -43,10 +43,11 @@ private _pairs = [];
     };
 } forEach getArray (configFile >> "CfgAcreRadioModes" >> _mode >> "channelHash");
 _pairs pushBack ["power", MPU5_POWER];
+_pairs pushBack [MPU5_BRIDGE_SQUELCH, [_legacyRadioId] call FUNC(squelchLevel)];
 
 if (_channel != MPU5_BRIDGE_CHANNEL) then {
     [_radioId, "setState", [MPU5_BRIDGE_RETURN_STATE, _channel]] call EFUNC(sys_data,dataEvent);
 };
-[_radioId, "setState", [MPU5_BRIDGE_STATE, [_legacyRadioId, _pairs]]] call EFUNC(sys_data,dataEvent);
+[_radioId, "setStateCritical", [MPU5_BRIDGE_STATE, [_legacyRadioId, _pairs]]] call EFUNC(sys_data,dataEvent);
 [_radioId, "setCurrentChannel", MPU5_BRIDGE_CHANNEL] call EFUNC(sys_data,dataEvent);
 true

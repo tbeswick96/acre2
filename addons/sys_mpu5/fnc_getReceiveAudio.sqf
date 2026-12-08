@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: UKSF
- * Returns the volume scale and ear for one transmission an MPU-5 receives. A transmission on the active talk group uses the radio's own settings.
+ * Returns the volume scale and ear for one transmission an MPU-5 receives. A transmission on the active talk group uses the radio's own settings. Ordinary radio traffic uses the talk group of the link that the signal calculation chose.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -30,7 +30,7 @@ private _txData = [_txRadioId, "getCurrentChannelData"] call EFUNC(sys_data,data
 private _talkgroup = if (HASH_GET(_txData,"mode") == "mpu5Mesh") then {
     [_txRadioId] call FUNC(txTalkgroup)
 } else {
-    (([_txRadioId, _radioId] call FUNC(gatewayMatches)) param [0, [0, 0, 0]]) select 2
+    GVAR(gatewayTalkgroups) getOrDefault [_radioId + " " + _txRadioId, (([_txRadioId, _radioId] call FUNC(gatewayMatches)) param [0, [0, 0, 0]]) select 2]
 };
 if (_talkgroup == _channel + 1) exitWith {nil};
 

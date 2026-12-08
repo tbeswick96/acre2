@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: UKSF
- * Rebuilds the list of powered MPU-5 mesh nodes, drops the links of nodes that left the mesh, and rebuilds the list of radio over IP links whose ordinary radio is powered and carried by the same unit or container as its MPU-5.
+ * Rebuilds the list of powered MPU-5 mesh nodes, drops the links of nodes that left the mesh, and rebuilds the list of radio over IP links whose ordinary radio is powered and carried by the same unit or container as its MPU-5. When a link was added or the radio over IP links changed, it checks the transmissions in progress again.
  *
  * Arguments:
  * None
@@ -44,4 +44,8 @@ private _gateways = [];
         };
     };
 } forEach _nodes;
+if (GVAR(linksAdded) || {_gateways isNotEqualTo GVAR(gateways)}) then {
+    GVAR(linksAdded) = false;
+    [] call FUNC(refreshSpeaking);
+};
 GVAR(gateways) = _gateways;

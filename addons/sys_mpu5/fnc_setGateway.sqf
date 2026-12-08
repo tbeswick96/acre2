@@ -20,7 +20,7 @@
 params ["_radioId", "_legacyRadioId", "_talkgroup"];
 
 if (_legacyRadioId == "") exitWith {
-    [_radioId, "setState", [MPU5_GATEWAY_STATE, []]] call EFUNC(sys_data,dataEvent);
+    [_radioId, "setStateCritical", [MPU5_GATEWAY_STATE, []]] call EFUNC(sys_data,dataEvent);
     true
 };
 
@@ -28,5 +28,5 @@ if (_legacyRadioId find MPU5_ID_PREFIX == 0 || {_talkgroup < 1} || {_talkgroup >
 private _legacyData = [_legacyRadioId, "getCurrentChannelData"] call EFUNC(sys_data,dataEvent);
 if (isNil "_legacyData" || {!(HASH_GET(_legacyData,"mode") in MPU5_LEGACY_MODES)}) exitWith {false};
 
-[_radioId, "setState", [MPU5_GATEWAY_STATE, [_legacyRadioId, _talkgroup]]] call EFUNC(sys_data,dataEvent);
+[_radioId, "setStateCritical", [MPU5_GATEWAY_STATE, [_legacyRadioId, _talkgroup]]] call EFUNC(sys_data,dataEvent);
 true

@@ -30,7 +30,7 @@ if (!_down) exitWith {
         [{
             params ["_radioId", "_session"];
             if (GVAR(txSession) == _session && {GVAR(txSlotActive) == 0}) then {
-                [_radioId, "setState", [MPU5_TX_TALKGROUP_STATE, 0]] call EFUNC(sys_data,dataEvent);
+                [_radioId, "setStateCritical", [MPU5_TX_TALKGROUP_STATE, 0]] call EFUNC(sys_data,dataEvent);
             };
         }, _this, MPU5_TX_RESET_DELAY] call CBA_fnc_waitAndExecute;
     }, [GVAR(txSlotRadio), GVAR(txSession)]] call CBA_fnc_waitUntilAndExecute;
@@ -56,7 +56,7 @@ GVAR(txSlotRadio) = _radioId;
 GVAR(txSlotAcquisition) = -1;
 
 if (([_radioId] call FUNC(txTalkgroup)) != _talkgroup) then {
-    [_radioId, "setState", [MPU5_TX_TALKGROUP_STATE, _talkgroup]] call EFUNC(sys_data,dataEvent);
+    [_radioId, "setStateCritical", [MPU5_TX_TALKGROUP_STATE, _talkgroup]] call EFUNC(sys_data,dataEvent);
     GVAR(txSwitchTime) = diag_tickTime;
 };
 

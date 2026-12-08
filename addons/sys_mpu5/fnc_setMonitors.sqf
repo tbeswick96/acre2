@@ -23,4 +23,4 @@ private _monitors = (_talkgroups arrayIntersect _talkgroups) select {
 };
 _monitors sort true;
 
-[_radioId, "setState", [MPU5_MONITORS_STATE, _monitors]] call EFUNC(sys_data,dataEvent);
+[_radioId, "setStateCritical", [MPU5_MONITORS_STATE, _monitors]] call EFUNC(sys_data,dataEvent);

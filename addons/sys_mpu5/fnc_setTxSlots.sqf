@@ -27,4 +27,4 @@ for "_slot" from 0 to MPU5_TX_SLOTS - 1 do {
     _slots pushBack _talkgroup;
 };
 
-[_radioId, "setState", [MPU5_TX_SLOTS_STATE, _slots]] call EFUNC(sys_data,dataEvent);
+[_radioId, "setStateCritical", [MPU5_TX_SLOTS_STATE, _slots]] call EFUNC(sys_data,dataEvent);

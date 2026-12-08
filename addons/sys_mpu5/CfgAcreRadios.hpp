@@ -49,6 +49,7 @@ class CfgAcreComponents {
                 getStates = QEFUNC(sys_bf888s,getStates);
                 getState = QEFUNC(sys_bf888s,getState);
                 setState = QEFUNC(sys_bf888s,setState);
+                setStateCritical = QFUNC(setStateCritical);
 
                 getOnOffState = QEFUNC(sys_bf888s,getOnOffState);
                 setOnOffState = QEFUNC(sys_bf888s,setOnOffState);

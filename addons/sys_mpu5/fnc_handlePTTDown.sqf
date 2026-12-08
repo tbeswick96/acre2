@@ -24,7 +24,7 @@ params ["_radioId"];
 if (!GVAR(txSlotKeying)) then {
     private _talkgroup = [_radioId, "getState", MPU5_TX_TALKGROUP_STATE] call EFUNC(sys_data,dataEvent);
     if (!isNil "_talkgroup" && {_talkgroup > 0}) then {
-        [_radioId, "setState", [MPU5_TX_TALKGROUP_STATE, 0]] call EFUNC(sys_data,dataEvent);
+        [_radioId, "setStateCritical", [MPU5_TX_TALKGROUP_STATE, 0]] call EFUNC(sys_data,dataEvent);
     };
 };
 

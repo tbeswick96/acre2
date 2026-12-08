@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: UKSF
- * Recalculates the mesh links of one MPU-5 node per frame. A link exists inside the short link range, or inside the line-of-sight range when terrain does not block the path.
+ * Recalculates the mesh links of one MPU-5 node per frame. A link exists inside the short link range, or inside the line-of-sight range when terrain does not block the path. A new link is flagged so that the next node update checks the transmissions in progress again.
  *
  * Arguments:
  * None
@@ -35,7 +35,10 @@ private _neighbours = [];
         private _index = _list find _id;
         if (_linked) then {
             _neighbours pushBack _x;
-            if (_index < 0) then {_list pushBack _id};
+            if (_index < 0) then {
+                _list pushBack _id;
+                GVAR(linksAdded) = true;
+            };
         } else {
             if (_index >= 0) then {_list deleteAt _index};
         };
