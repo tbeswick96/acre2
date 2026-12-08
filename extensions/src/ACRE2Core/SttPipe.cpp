@@ -1,6 +1,7 @@
 #include "SttPipe.h"
 #include "Log.h"
 
+#include <windows.h>
 #include <cstring>
 #include <sddl.h>
 
@@ -132,7 +133,7 @@ void CSttPipe::writerLoop() {
             dropClient();
             continue;
         }
-        LOG("STT client connected");
+        LOG("STT client connected tick=%u", GetTickCount());
 
         // New client: skip leftover mid-utterance frames until a START.
         bool needStart = true;
@@ -197,7 +198,7 @@ bool CSttPipe::ensureListening() {
         return false;
     }
     m_pipe = handle;
-    LOG("STT pipe listening on \\\\.\\pipe\\uksf_stt");
+    LOG("STT pipe listening on \\\\.\\pipe\\uksf_stt tick=%u", GetTickCount());
     return true;
 }
 
