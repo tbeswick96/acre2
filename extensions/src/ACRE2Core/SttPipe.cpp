@@ -133,7 +133,7 @@ void CSttPipe::writerLoop() {
             dropClient();
             continue;
         }
-        LOG("STT client connected tick=%u", GetTickCount());
+        LOG("STT client connected tick=%lu", GetTickCount());
 
         // New client: skip leftover mid-utterance frames until a START.
         bool needStart = true;
@@ -198,7 +198,7 @@ bool CSttPipe::ensureListening() {
         return false;
     }
     m_pipe = handle;
-    LOG("STT pipe listening on \\\\.\\pipe\\uksf_stt tick=%u", GetTickCount());
+    LOG("STT pipe listening on \\\\.\\pipe\\uksf_stt tick=%lu", GetTickCount());
     return true;
 }
 
