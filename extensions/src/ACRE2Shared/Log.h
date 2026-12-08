@@ -15,15 +15,17 @@ namespace acre {
     };
 } /* namespace acre */
 
+#define ACRE_LOG_WRITE(...) (g_Log != nullptr ? g_Log->Write(__VA_ARGS__) : static_cast<size_t>(acre::LogLevel::Error))
+
 #ifdef _TRACE
     #define RUNNING_LOGLEVEL acre::LogLevel::Trace
-    #define TRACE(...) g_Log->Write(acre::LogLevel::Trace, __FUNCTION__, __LINE__, __VA_ARGS__, NULL)
+    #define TRACE(...) ACRE_LOG_WRITE(acre::LogLevel::Trace, __FUNCTION__, __LINE__, __VA_ARGS__, NULL)
 #else
     #define TRACE(...) 
 #endif
 
 #ifdef _REF_TRACE
-    #define REF_TRACE(...) g_Log->Write(acre::LogLevel::Trace, __FUNCTION__, __LINE__, __VA_ARGS__, NULL)
+    #define REF_TRACE(...) ACRE_LOG_WRITE(acre::LogLevel::Trace, __FUNCTION__, __LINE__, __VA_ARGS__, NULL)
 #else
     #define REF_TRACE(...)
 #endif
@@ -31,7 +33,7 @@ namespace acre {
 #ifdef _DEBUG
     #ifndef _TRACE
         #define RUNNING_LOGLEVEL acre::LogLevel::Debug
-        #define DEBUG(...) g_Log->Write(acre::LogLevel::Debug, __FUNCTION__, __LINE__, __VA_ARGS__, NULL)
+        #define DEBUG(...) ACRE_LOG_WRITE(acre::LogLevel::Debug, __FUNCTION__, __LINE__, __VA_ARGS__, NULL)
     #else
         #define DEBUG(...) 
     #endif
@@ -46,18 +48,18 @@ namespace acre {
 #endif
 
 #ifdef _TRACE
-    #define LOG(...) g_Log->Write(acre::LogLevel::Info, __FUNCTION__, __LINE__, __VA_ARGS__, NULL)
+    #define LOG(...) ACRE_LOG_WRITE(acre::LogLevel::Info, __FUNCTION__, __LINE__, __VA_ARGS__, NULL)
 #else
-    #define LOG(...) g_Log->Write(acre::LogLevel::Info, NULL, NULL, __VA_ARGS__, NULL)
+    #define LOG(...) ACRE_LOG_WRITE(acre::LogLevel::Info, NULL, NULL, __VA_ARGS__, NULL)
 #endif
 
 #ifdef _TRACE
 #define ERR_ASSERT(...)                                                            \
-    g_Log->Write(acre::LogLevel::Error, __FUNCTION__, __LINE__, __VA_ARGS__, NULL); \
+    ACRE_LOG_WRITE(acre::LogLevel::Error, __FUNCTION__, __LINE__, __VA_ARGS__, NULL); \
     assert(1==2)
 #else
 #define ERR_ASSERT(...)                                                            \
-    g_Log->Write(acre::LogLevel::Error, __FUNCTION__, __LINE__, __VA_ARGS__, NULL); 
+    ACRE_LOG_WRITE(acre::LogLevel::Error, __FUNCTION__, __LINE__, __VA_ARGS__, NULL); 
 #endif
 
 #define TRACE_FUNCTION(x) x  { TRACE("enter");

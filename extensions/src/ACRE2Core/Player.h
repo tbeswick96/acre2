@@ -20,7 +20,7 @@ public:
     CPlayer( void );
     
     void clearSoundChannels();
-    ~CPlayer( void ) {
+    virtual ~CPlayer( void ) {
         clearSoundChannels();
     };
 

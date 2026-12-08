@@ -27,10 +27,6 @@ size_t Log::Write(const acre::LogLevel msgType, char *function, const uint32_t l
     char buffer[4097], tbuffer[1024];
     va_list va;
 
-    if (this == NULL) {
-        return static_cast<size_t>(acre::LogLevel::Error);
-    }
-
     if (!this->logOutput.is_open()) {
         return static_cast<size_t>(acre::LogLevel::Error);
     }
@@ -50,7 +46,7 @@ size_t Log::Write(const acre::LogLevel msgType, char *function, const uint32_t l
 #ifdef _TRACE
     tbuffer[0] = 0x00;
     snprintf(tbuffer, sizeof(tbuffer) - 1, "(%s():%d) - ", function, line);
-    strncat(buffer, tbuffer, sizeof(tbuffer));
+    strncat(buffer, tbuffer, sizeof(buffer) - strlen(buffer) - 1);
     tbuffer[0] = 0x00;
 #endif
 
@@ -58,10 +54,10 @@ size_t Log::Write(const acre::LogLevel msgType, char *function, const uint32_t l
     size_t ret = vsnprintf(tbuffer, sizeof(tbuffer), format, va);
     va_end(va);
 
-    strncat(buffer, tbuffer, sizeof(buffer));
+    strncat(buffer, tbuffer, sizeof(buffer) - strlen(buffer) - 3);
 
-    ret = strlen(buffer) + 2;
-    strncat(buffer, "\r\n", sizeof(buffer));
+    strncat(buffer, "\r\n", sizeof(buffer) - strlen(buffer) - 1);
+    ret = strlen(buffer);
 
     std::unique_lock<std::mutex> lock(m_criticalMutex, std::defer_lock);
     lock.lock();

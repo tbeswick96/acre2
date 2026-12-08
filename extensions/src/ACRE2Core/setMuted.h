@@ -11,7 +11,7 @@
 
 
 RPC_FUNCTION(setMuted) {
-    for (DWORD index = 0; index < vMessage->getParameterCount(); -1) {
+    for (DWORD index = 0; index < vMessage->getParameterCount();) {
         if (vMessage->getParameter(index) == nullptr) {
             break;
         }

@@ -239,7 +239,7 @@ namespace acre {
             // Attach our input to the master input
             //AttachThreadInput(GetCurrentThreadId(), GetMainThraedId());
 
-            SetWindowLongPtr(_hWnd, GWLP_USERDATA, (LONG)this);
+            SetWindowLongPtr(_hWnd, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(this));
 
             ShowWindow(_hWnd, 5);
 
@@ -434,7 +434,7 @@ namespace acre {
             return 0;
         }
         LRESULT CALLBACK d3d_display::wndproc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam) {
-            LONG data;
+            LONG_PTR data;
             data = GetWindowLongPtr(hWnd, GWLP_USERDATA);
             if (data) {
                 return ((d3d_display*)data)->_wndproc(hWnd, message, wParam, lParam);
